@@ -21,7 +21,7 @@ GitHub Pages로 배포한 주소를 휴대폰에서 엽니다.
 ## 배포 (GitHub Pages)
 
 저장소 Settings → Pages → Source: `Deploy from a branch`, Branch: `main` / `(root)` → Save.
-몇 분 뒤 `https://<아이디>.github.io/<저장소이름>/` 에서 열립니다.
+몇 분 뒤 https://joajoa0313.github.io/travel-fx/ 에서 열립니다.
 
 ## 협업
 
