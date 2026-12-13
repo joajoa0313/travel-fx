@@ -1,6 +1,6 @@
 // 오프라인 지원 (담당: Claude)
 // 화면 파일(css, 아이콘, html)을 바꿔서 올릴 때는 VERSION 숫자를 하나 올려야 폰에 새 버전이 반영된다.
-const VERSION = 5;
+const VERSION = 6;
 const CACHE = `fx-shell-v${VERSION}`;
 const SHELL = [
   "./",

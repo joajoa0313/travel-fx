@@ -31,7 +31,7 @@
 - 키패드 버튼: `data-key` = `0`–`9`, `00`, `.`, `+`, `-`, `*`, `/`, `=`, `C`, `back`
 - 나라 고르기: `#picker`, `#picker-search`, `#picker-close`, `#picker-list`, `#picker-index`
 - 지출: `#spend-btn`(결과 카드 안), `#expenses-btn`, `#expenses-badge`(미입력 건수),
-  지출 내역 화면 `#expenses`, `#expenses-close`, `#expenses-summary`, `#expenses-filter`, `#expenses-list`,
+  지출 내역 화면 `#expenses`, `#expenses-close`, `#expenses-summary`, `#expenses-filter`, `#expenses-list`, `#expenses-edit`(편집/완료), `#expenses-clear`(전체 삭제), 되돌리기 `#expenses-undo`, `#expenses-undo-text`, `#expenses-undo-btn`,
   항목 입력 시트 `#expense-sheet`, `#expense-sheet-title`, `#expense-sheet-amount`, `#expense-sheet-time`, `#expense-memo`, `#expense-cats`, `#expense-later`, `#expense-delete`
 - 앱 설치: `#install-btn`(이미 설치한 앱으로 열면 숨겨짐), 안내 시트 `#install-sheet`, `#install-title`, `#install-steps`(목록 항목을 install.js가 채움), `#install-close`
 - app.js가 만들어 넣는 요소의 클래스 (CSS로 꾸미면 됨):
@@ -39,6 +39,7 @@
   `.quick-row`, `.quick-from`, `.quick-to`, 색인 버튼 `#picker-index button[data-jump]`,
   지출: `.day-group`, `.day-head`, `.day-title`, `.day-total`, `.day-currencies`, `.day-cats`, `.day-cat`, `.expense-items`,
   `.expense-item`(+ 미입력이면 `.is-pending`), `.expense-time`, `.expense-main`, `.expense-memo`, `.expense-amounts`,
+  `.expense-row`, 편집 모드의 `.expense-del[data-del]`, `.day-del[data-del-day]`, `#expenses.is-editing`,
   `.cat-chip`(+ `.pending`), `.cat-btn[data-cat][aria-pressed]`, `.cat-icon`
 - 상태 표시: `body[data-rate-status="loading|ok|offline|error"]`, 나라 고르기 열림 `body.picker-open`, 지출 내역 열림 `body.expenses-open`, 항목 입력 시트 열림 `body.sheet-open`
 - `[hidden]` 요소는 반드시 안 보여야 함 (`#picker`, `#picker-index`가 이걸로 열고 닫힘)

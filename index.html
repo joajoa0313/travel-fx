@@ -117,11 +117,19 @@
   <div id="expenses" class="expenses" hidden role="dialog" aria-modal="true" aria-label="지출 내역">
     <div class="expenses-head">
       <h2>지출 내역</h2>
-      <button type="button" id="expenses-close" class="picker-close">닫기</button>
+      <span class="expenses-head-actions">
+        <button type="button" id="expenses-edit" class="expenses-edit" aria-pressed="false" hidden>편집</button>
+        <button type="button" id="expenses-close" class="picker-close">닫기</button>
+      </span>
     </div>
     <div id="expenses-summary" class="expenses-summary"></div>
     <button type="button" id="expenses-filter" class="expenses-filter" aria-pressed="false" hidden></button>
     <ul id="expenses-list" class="expenses-list"></ul>
+    <button type="button" id="expenses-clear" class="expenses-clear" hidden>지출 내역 전체 삭제</button>
+    <div id="expenses-undo" class="undo-bar" role="status" hidden>
+      <span id="expenses-undo-text"></span>
+      <button type="button" id="expenses-undo-btn">되돌리기</button>
+    </div>
   </div>
 
   <!-- 지출 항목 입력 (저장 직후 또는 내역에서 눌렀을 때) -->
