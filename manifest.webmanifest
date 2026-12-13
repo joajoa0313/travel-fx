@@ -1,0 +1,15 @@
+{
+  "name": "여행 환율 계산기",
+  "short_name": "여행 환율",
+  "description": "해외여행 중 바로 쓰는 환율 계산기",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

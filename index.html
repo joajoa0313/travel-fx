@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>여행 환율</title>
+  <meta name="description" content="해외여행 중 바로 쓰는 환율 계산기">
+  <meta name="theme-color" content="#0f766e">
+  <!-- 설치(홈 화면 추가) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="여행 환율">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <!-- GPT: PNG 아이콘을 만들면 아래 줄 추가 -->
+  <!-- <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"> -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!--
+    화면 구성은 GPT 담당. 배치·태그·클래스·장식은 자유롭게 바꿔도 되지만
+    id 와 data-* 속성(data-key, data-jump 등)은 app.js가 쓰므로 이름을 그대로 둘 것.
+  -->
+  <main id="app">
+    <header class="topbar">
+      <h1 class="app-title">여행 환율</h1>
+      <button type="button" id="refresh-btn" class="icon-btn" aria-label="환율 새로고침">↻</button>
+    </header>
+
+    <section class="converter">
+      <button type="button" id="country-btn" class="currency-card from" aria-label="나라 바꾸기">
+        <span id="from-flag" class="card-flag"></span>
+        <span class="card-text">
+          <span id="from-name" class="card-name"></span>
+          <span id="from-code" class="card-code"></span>
+        </span>
+        <span class="card-amount-wrap">
+          <span id="from-amount" class="card-amount">0</span>
+          <span id="from-result" class="card-sub"></span>
+        </span>
+      </button>
+
+      <button type="button" id="swap-btn" class="swap-btn" aria-label="방향 바꾸기">⇅</button>
+
+      <div class="currency-card to">
+        <span id="to-flag" class="card-flag"></span>
+        <span class="card-text">
+          <span id="to-name" class="card-name"></span>
+          <span id="to-code" class="card-code"></span>
+        </span>
+        <span class="card-amount-wrap">
+          <span id="to-amount" class="card-amount">0</span>
+        </span>
+      </div>
+
+      <p id="rate-info" class="rate-info"></p>
+      <p id="updated-at" class="updated-at"></p>
+    </section>
+
+    <section class="quick" aria-label="빠른 환산표">
+      <div id="quick-table" class="quick-table"></div>
+    </section>
+
+    <section id="keypad" class="keypad" aria-label="키패드">
+      <button type="button" data-key="C" class="key fn">C</button>
+      <button type="button" data-key="back" class="key fn" aria-label="지우기">⌫</button>
+      <button type="button" data-key="/" class="key op" aria-label="나누기">÷</button>
+      <button type="button" data-key="*" class="key op" aria-label="곱하기">×</button>
+      <button type="button" data-key="7" class="key">7</button>
+      <button type="button" data-key="8" class="key">8</button>
+      <button type="button" data-key="9" class="key">9</button>
+      <button type="button" data-key="-" class="key op" aria-label="빼기">−</button>
+      <button type="button" data-key="4" class="key">4</button>
+      <button type="button" data-key="5" class="key">5</button>
+      <button type="button" data-key="6" class="key">6</button>
+      <button type="button" data-key="+" class="key op" aria-label="더하기">+</button>
+      <button type="button" data-key="1" class="key">1</button>
+      <button type="button" data-key="2" class="key">2</button>
+      <button type="button" data-key="3" class="key">3</button>
+      <button type="button" data-key="=" class="key eq" aria-label="계산">=</button>
+      <button type="button" data-key="00" class="key">00</button>
+      <button type="button" data-key="0" class="key">0</button>
+      <button type="button" data-key="." class="key">.</button>
+    </section>
+
+    <footer class="credit">
+      <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+    </footer>
+  </main>
+
+  <!-- 나라 고르기 화면 -->
+  <div id="picker" class="picker" hidden role="dialog" aria-modal="true" aria-label="나라 고르기">
+    <div class="picker-head">
+      <input id="picker-search" class="picker-search" type="search" autocomplete="off"
+             placeholder="나라 이름, 초성(ㅇㅂ), 통화(USD)" aria-label="나라 검색">
+      <button type="button" id="picker-close" class="picker-close">닫기</button>
+    </div>
+    <div class="picker-body">
+      <ul id="picker-list" class="picker-list" role="listbox"></ul>
+      <nav id="picker-index" class="picker-index" aria-label="초성 색인"></nav>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/hangul.js"></script>
+  <script src="js/flags.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
