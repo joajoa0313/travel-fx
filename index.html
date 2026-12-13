@@ -24,12 +24,12 @@
   -->
   <main id="app">
     <header class="topbar">
-      <h1 class="app-title">여행 환율</h1>
-      <button type="button" id="refresh-btn" class="icon-btn" aria-label="환율 새로고침">↻</button>
+      <h1 class="app-title"><img src="icons/icon.svg" width="32" height="32" alt="">여행 환율</h1>
+      <button type="button" id="refresh-btn" class="icon-btn" aria-label="환율 새로고침"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M21 10a9 9 0 0 0-17-2m-1 6a9 9 0 0 0 17 2"/></svg></button>
     </header>
 
     <section class="converter">
-      <button type="button" id="country-btn" class="currency-card from" aria-label="나라 바꾸기">
+      <button type="button" id="country-btn" class="currency-card from" aria-label="나라 바꾸기" aria-describedby="from-name from-code from-amount">
         <span id="from-flag" class="card-flag"></span>
         <span class="card-text">
           <span id="from-name" class="card-name"></span>
@@ -41,7 +41,7 @@
         </span>
       </button>
 
-      <button type="button" id="swap-btn" class="swap-btn" aria-label="방향 바꾸기">⇅</button>
+      <button type="button" id="swap-btn" class="swap-btn" aria-label="방향 바꾸기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4L4 8m12-4v16l4-4"/></svg></button>
 
       <div class="currency-card to">
         <span id="to-flag" class="card-flag"></span>
@@ -50,21 +50,22 @@
           <span id="to-code" class="card-code"></span>
         </span>
         <span class="card-amount-wrap">
-          <span id="to-amount" class="card-amount">0</span>
+          <span aria-live="polite" id="to-amount" class="card-amount">0</span>
         </span>
       </div>
 
       <p id="rate-info" class="rate-info"></p>
-      <p id="updated-at" class="updated-at"></p>
+      <p role="status" id="updated-at" class="updated-at"></p>
     </section>
 
     <section class="quick" aria-label="빠른 환산표">
+      <h2>빠른 환산</h2>
       <div id="quick-table" class="quick-table"></div>
     </section>
 
     <section id="keypad" class="keypad" aria-label="키패드">
       <button type="button" data-key="C" class="key fn">C</button>
-      <button type="button" data-key="back" class="key fn" aria-label="지우기">⌫</button>
+      <button type="button" data-key="back" class="key fn" aria-label="지우기"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h13v14H9l-7-7zM12 9l6 6m0-6-6 6"/></svg></button>
       <button type="button" data-key="/" class="key op" aria-label="나누기">÷</button>
       <button type="button" data-key="*" class="key op" aria-label="곱하기">×</button>
       <button type="button" data-key="7" class="key">7</button>
@@ -91,6 +92,7 @@
 
   <!-- 나라 고르기 화면 -->
   <div id="picker" class="picker" hidden role="dialog" aria-modal="true" aria-label="나라 고르기">
+    <h2>나라 고르기</h2>
     <div class="picker-head">
       <input id="picker-search" class="picker-search" type="search" autocomplete="off"
              placeholder="나라 이름, 초성(ㅇㅂ), 통화(USD)" aria-label="나라 검색">
