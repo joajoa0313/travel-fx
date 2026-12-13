@@ -10,6 +10,9 @@
   let list = load();
   let editingId = null;
   let pendingOnly = false;
+  let editing = false; // 지출 내역 [편집] 모드: 줄마다 삭제 버튼이 보인다
+  let undo = null; // 방금 지운 것 { items, timer } — [되돌리기]용
+
 
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
@@ -99,6 +102,14 @@
     filterBtn.setAttribute("aria-pressed", pendingOnly);
     filterBtn.textContent = pendingOnly ? "전체 보기" : `미입력만 보기 (${pending})`;
 
+    const editBtn = $("expenses-edit");
+    if (!list.length) editing = false;
+    editBtn.hidden = !list.length;
+    editBtn.textContent = editing ? "완료" : "편집";
+    editBtn.setAttribute("aria-pressed", editing);
+    $("expenses").classList.toggle("is-editing", editing);
+    $("expenses-clear").hidden = !editing;
+
     const items = pendingOnly ? list.filter((x) => !x.category) : list;
     if (!items.length) {
       $("expenses-list").innerHTML = `<li class="empty">${pendingOnly
@@ -116,19 +127,50 @@
       const byCat = [...sumBy(dayItems, (x) => x.category || "", (x) => x.krw)].sort((a, b) => b[1] - a[1]);
       html += `<li class="day-group"><div class="day-head">
           <div class="day-title"><strong>${dayLabel(dayItems[0].ts)}</strong><span class="day-total">${fmtKrw(dayTotal)}</span></div>
+          ${editing ? `<button type="button" class="day-del" data-del-day="${dayKey(dayItems[0].ts)}">이 날 ${dayItems.length}건 모두 삭제</button>` : ""}
           <div class="day-currencies">${[...byCur].map(([c, v]) => esc(fmtForeign(v, c, unitOf[c]))).join(" · ")}</div>
           <div class="day-cats">${byCat.map(([k, v]) =>
             `<span class="day-cat">${k ? window.renderCategoryIcon(k) + catByKey[k].label : "미입력"} ${fmtKrw(v)}</span>`).join("")}</div>
         </div><ul class="expense-items">` +
-        dayItems.map((x) => `<li><button type="button" class="expense-item${x.category ? "" : " is-pending"}" data-id="${x.id}">
+        dayItems.map((x) => `<li class="expense-row"><button type="button" class="expense-item${x.category ? "" : " is-pending"}" data-id="${x.id}">
             <span class="expense-time">${timeLabel(x.ts)}</span>
             <span class="expense-main">${catHtml(x.category)}${x.memo ? `<span class="expense-memo">${esc(x.memo)}</span>` : ""}</span>
             <span class="expense-amounts"><strong>${esc(fmtForeign(x.foreign, x.code, x.unit))}</strong><span>${fmtKrw(x.krw)}</span></span>
-          </button></li>`).join("") +
+          </button>${editing ? `<button type="button" class="expense-del" data-del="${x.id}"
+            aria-label="${esc(timeLabel(x.ts) + " " + fmtForeign(x.foreign, x.code, x.unit))} 삭제">삭제</button>` : ""}</li>`).join("") +
         `</ul></li>`;
     }
     $("expenses-list").innerHTML = html;
   }
+  // ---------- 삭제 ----------
+  function remove(ids, message) {
+    const gone = list.filter((x) => ids.includes(x.id));
+    if (!gone.length) return;
+    list = list.filter((x) => !ids.includes(x.id));
+    save();
+    renderList();
+    showUndo(gone, message);
+  }
+  function showUndo(items, message) {
+    if (undo) clearTimeout(undo.timer);
+    const bar = $("expenses-undo");
+    $("expenses-undo-text").textContent = message;
+    bar.hidden = false;
+    undo = { items, timer: setTimeout(hideUndo, 6000) };
+  }
+  function hideUndo() {
+    if (undo) clearTimeout(undo.timer);
+    undo = null;
+    $("expenses-undo").hidden = true;
+  }
+  function restore() {
+    if (!undo) return;
+    list = [...list, ...undo.items].sort((a, b) => b.ts - a.ts);
+    save();
+    hideUndo();
+    renderList();
+  }
+
   function renderBadge() {
     const n = list.filter((x) => !x.category).length;
     const b = $("expenses-badge");
@@ -146,6 +188,8 @@
     $("expenses").hidden = true;
     document.body.classList.remove("expenses-open");
     pendingOnly = false;
+    editing = false;
+    hideUndo();
   }
 
   // ---------- 이벤트 ----------
@@ -154,9 +198,23 @@
   $("expenses-close").addEventListener("click", closeExpenses);
   $("expenses-filter").addEventListener("click", () => { pendingOnly = !pendingOnly; renderList(); });
   $("expenses-list").addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del]");
+    if (del) { remove([del.dataset.del], "지출 1건을 지웠어요"); return; }
+    const day = e.target.closest("[data-del-day]");
+    if (day) {
+      const ids = list.filter((x) => dayKey(x.ts) === day.dataset.delDay).map((x) => x.id);
+      if (confirm(`이 날 지출 ${ids.length}건을 모두 지울까요?`)) remove(ids, `지출 ${ids.length}건을 지웠어요`);
+      return;
+    }
     const b = e.target.closest("[data-id]");
     if (b) openSheet(b.dataset.id, false);
   });
+  $("expenses-edit").addEventListener("click", () => { editing = !editing; renderList(); });
+  $("expenses-clear").addEventListener("click", () => {
+    if (!confirm(`지출 내역 ${list.length}건을 모두 지울까요?`)) return;
+    remove(list.map((x) => x.id), `지출 ${list.length}건을 모두 지웠어요`);
+  });
+  $("expenses-undo-btn").addEventListener("click", restore);
   // 항목 하나 누르면 바로 저장하고 닫힘 (바쁠 때 한 번에 끝나도록). 메모를 먼저 썼으면 같이 저장.
   $("expense-cats").addEventListener("click", (e) => {
     const b = e.target.closest("[data-cat]");
@@ -169,10 +227,9 @@
   $("expense-later").addEventListener("click", () => { saveMemo(); closeSheet(); });
   $("expense-sheet").addEventListener("click", (e) => { if (e.target === $("expense-sheet")) { saveMemo(); closeSheet(); } });
   $("expense-delete").addEventListener("click", () => {
-    if (!confirm("이 지출을 지울까요? 되돌릴 수 없어요.")) return;
-    list = list.filter((x) => x.id !== editingId);
-    save();
+    const id = editingId;
     closeSheet();
+    remove([id], "지출 1건을 지웠어요");
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
