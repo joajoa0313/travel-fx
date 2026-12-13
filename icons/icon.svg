@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- 임시 아이콘. GPT가 정식 아이콘으로 교체 예정 -->
-  <rect width="512" height="512" rx="96" fill="#0f766e"/>
-  <text x="256" y="300" font-family="Arial, sans-serif" font-size="200" font-weight="700"
-        fill="#ffffff" text-anchor="middle">₩⇄</text>
+  <rect width="512" height="512" rx="112" fill="#184bd8"/>
+  <g transform="rotate(-18 256 256)">
+    <path fill="#fff" d="M88 176h109l-60-94h62l113 94h63q64 0 64 28t-64 28h-63L199 326h-62l60-94H88l-32-92h34z"/>
+    <path fill="none" stroke="#94ffd6" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" d="M394 304v20q0 50-54 50H153m48-45-48 45 48 45"/>
+  </g>
 </svg>
