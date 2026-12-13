@@ -111,3 +111,16 @@ window.FX_COUNTRIES = [
   ["VA", "바티칸", "EUR", "유로", "Vatican City", ""],
   ["ME", "몬테네그로", "EUR", "유로", "Montenegro", ""],
 ].map(([iso, name, code, unit, en, keywords]) => ({ iso, name, code, unit, en, keywords }));
+
+// 지출 항목 (담당: Claude). key는 저장값이라 바꾸지 말 것. 아이콘은 js/category-icons.js(GPT)에서.
+window.FX_CATEGORIES = [
+  { key: "food", label: "맛집" },
+  { key: "stay", label: "숙소" },
+  { key: "snack", label: "간식" },
+  { key: "drink", label: "음료" },
+  { key: "tour", label: "관광" },
+  { key: "transport", label: "교통" },
+  { key: "souvenir", label: "기념품" },
+  { key: "gift", label: "선물" },
+  { key: "etc", label: "기타" },
+];

@@ -10,11 +10,14 @@
 | `index.html` | **GPT** (화면 구성) | 배치·태그·클래스·문구는 자유. 단 `id`와 `data-*` 속성은 이름 유지 |
 | `css/style.css` | **GPT** | 디자인 전부 |
 | `js/flags.js` | **GPT** | 국기 표시 방식 (`window.renderFlag(iso)` → HTML 문자열) |
+| `js/category-icons.js` | **GPT** | 지출 항목 아이콘 (`window.renderCategoryIcon(key)` → HTML 문자열) |
+| `css/expenses.css` | **GPT** | 지출 화면 디자인 (Claude가 기본 스타일만 작성해 둠) |
 | `icons/` | **GPT** | 앱 아이콘, 국기 이미지 등 모든 이미지 |
 | `manifest.webmanifest` | 공동 | GPT: `icons`, `theme_color`, `background_color`. Claude: 나머지 |
 | `js/app.js` | **Claude** | 환율 받아오기, 계산, 나라 선택 동작 |
 | `js/data.js` | **Claude** | 국가·통화 목록 |
 | `js/hangul.js` | **Claude** | 초성 검색 |
+| `js/expenses.js` | **Claude** | 지출 저장·항목 입력·날짜별 정산 |
 | `sw.js` | **Claude** | 오프라인 캐시. 단 `VERSION` 숫자 올리기와 `SHELL` 목록에 새 이미지 경로 추가는 누구나 |
 
 상대 담당 파일을 꼭 고쳐야 하면, 고치지 말고 PR 설명이나 `docs/REQUESTS.md`에 요청을 적어 주세요.
@@ -25,10 +28,16 @@
   `#swap-btn`, `#to-flag`, `#to-name`, `#to-code`, `#to-amount`, `#rate-info`, `#updated-at`, `#quick-table`, `#keypad`
 - 키패드 버튼: `data-key` = `0`–`9`, `00`, `.`, `+`, `-`, `*`, `/`, `=`, `C`, `back`
 - 나라 고르기: `#picker`, `#picker-search`, `#picker-close`, `#picker-list`, `#picker-index`
+- 지출: `#spend-btn`(결과 카드 안), `#expenses-btn`, `#expenses-badge`(미입력 건수),
+  지출 내역 화면 `#expenses`, `#expenses-close`, `#expenses-summary`, `#expenses-filter`, `#expenses-list`,
+  항목 입력 시트 `#expense-sheet`, `#expense-sheet-title`, `#expense-sheet-amount`, `#expense-sheet-time`, `#expense-memo`, `#expense-cats`, `#expense-later`, `#expense-delete`
 - app.js가 만들어 넣는 요소의 클래스 (CSS로 꾸미면 됨):
   `.country-item`, `.country-flag`, `.country-text`, `.country-name`, `.country-code`, `.fav-btn`, `.section-head`, `.empty`,
-  `.quick-row`, `.quick-from`, `.quick-to`, 색인 버튼 `#picker-index button[data-jump]`
-- 상태 표시: `body[data-rate-status="loading|ok|offline|error"]`, 나라 고르기 열림 `body.picker-open`
+  `.quick-row`, `.quick-from`, `.quick-to`, 색인 버튼 `#picker-index button[data-jump]`,
+  지출: `.day-group`, `.day-head`, `.day-title`, `.day-total`, `.day-currencies`, `.day-cats`, `.day-cat`, `.expense-items`,
+  `.expense-item`(+ 미입력이면 `.is-pending`), `.expense-time`, `.expense-main`, `.expense-memo`, `.expense-amounts`,
+  `.cat-chip`(+ `.pending`), `.cat-btn[data-cat][aria-pressed]`, `.cat-icon`
+- 상태 표시: `body[data-rate-status="loading|ok|offline|error"]`, 나라 고르기 열림 `body.picker-open`, 지출 내역 열림 `body.expenses-open`, 항목 입력 시트 열림 `body.sheet-open`
 - `[hidden]` 요소는 반드시 안 보여야 함 (`#picker`, `#picker-index`가 이걸로 열고 닫힘)
 
 ## 브랜치 규칙
