@@ -17,6 +17,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/expenses.css">
+  <link rel="stylesheet" href="css/install.css">
 </head>
 <body>
   <!--
@@ -27,6 +28,7 @@
     <header class="topbar">
       <h1 class="app-title"><img src="icons/icon.svg" width="32" height="32" alt="">여행 환율</h1>
       <span class="topbar-actions">
+      <button type="button" id="install-btn" class="install-btn" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>앱 설치</button>
       <button type="button" id="expenses-btn" class="icon-btn" aria-label="지출 내역"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8M8 12h5"/></svg><span id="expenses-badge" class="badge" hidden></span></button>
       <button type="button" id="refresh-btn" class="icon-btn" aria-label="환율 새로고침"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M21 10a9 9 0 0 0-17-2m-1 6a9 9 0 0 0 17 2"/></svg></button>
       </span>
@@ -123,6 +125,17 @@
   </div>
 
   <!-- 지출 항목 입력 (저장 직후 또는 내역에서 눌렀을 때) -->
+  <!-- 홈 화면 설치 안내 (설치 창을 바로 못 띄우는 브라우저용) -->
+  <div id="install-sheet" class="sheet-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <h2 id="install-title">홈 화면에 추가하기</h2>
+      <ol id="install-steps" class="install-steps"></ol>
+      <div class="sheet-actions">
+        <button type="button" id="install-close" class="sheet-later">확인</button>
+      </div>
+    </div>
+  </div>
+
   <div id="expense-sheet" class="sheet-backdrop" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="expense-sheet-title">
       <h2 id="expense-sheet-title">지출을 저장했어요</h2>
@@ -145,5 +158,6 @@
   <script src="js/category-icons.js"></script>
   <script src="js/app.js"></script>
   <script src="js/expenses.js"></script>
+  <script src="js/install.js"></script>
 </body>
 </html>
