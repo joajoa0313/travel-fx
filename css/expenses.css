@@ -1,20 +1,17 @@
-/* 지출 기록 화면 기본 스타일 (Claude가 기능 확인용으로 작성, 디자인은 GPT가 다듬어도 됨)
-   style.css의 색 변수(--bg, --card, --accent …)를 그대로 쓴다. */
-
 .topbar-actions { display: flex; align-items: center; }
-#expenses-btn { position: relative; }
+#expenses-btn { position: relative; color: var(--accent); border-radius: 14px; background: var(--tint); }
 .badge {
-  position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px;
-  border-radius: 9px; background: var(--error); color: #fff;
+  position: absolute; top: -2px; right: -4px; box-shadow: 0 0 0 2px var(--bg); min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: #cc314c; color: #fff;
   font: 700 11px/18px Arial, sans-serif; text-align: center;
 }
 
 /* 결과 카드 안의 [지출] 버튼 */
 .spend-btn {
-  flex-basis: 100%; height: 38px; margin-top: 4px; border-radius: 12px;
-  background: #ffffffe6; color: #133fbf; font-weight: 700; letter-spacing: -.02em;
+  flex-basis: 100%; min-height: 44px; margin-top: 3px; font-size: 15px; border-radius: 12px;
+  background: #a1ffda; color: #103e56; font-weight: 700; letter-spacing: -.02em;
 }
-.spend-btn:disabled { background: #ffffff33; color: #ffffffa0; cursor: default; transform: none; filter: none; }
+.spend-btn:disabled { background: #ffffff33; color: #e1eaff; cursor: default; transform: none; filter: none; }
 
 /* 지출 내역 화면 */
 .expenses {
@@ -24,37 +21,37 @@
   padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
 }
 body.expenses-open, body.sheet-open { overflow: hidden; }
-.expenses-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 8px; }
+.expenses-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; min-height: 56px; }
 .expenses-head h2 { font-size: 21px; }
-.expenses-summary { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 4px 2px 8px; color: var(--muted); font-size: 13px; }
+.expenses-summary { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 18px; margin-bottom: 10px; border-radius: 20px; background: linear-gradient(115deg, #133fbf, #2759e6); color: #e0ebff; font-size: 13px; }
 .expenses-summary:empty { display: none; }
-.expenses-summary strong { color: var(--text); font-size: 18px; }
+.expenses-summary strong { display: block; margin-top: 4px; color: white; font-size: 28px; letter-spacing: -.04em; }
 .expenses-filter {
-  align-self: flex-start; margin-bottom: 8px; padding: 7px 12px; border-radius: 999px;
+  align-self: flex-end; min-height: 44px; margin-bottom: 8px; padding: 7px 12px; border-radius: 999px;
   background: var(--tint); color: var(--accent); font-size: 13px; font-weight: 700;
 }
 .expenses-filter[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 .expenses-list, .expense-items { list-style: none; margin: 0; padding: 0; }
 .expenses-list { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: calc(env(safe-area-inset-bottom) + 16px); }
-.day-group { margin-bottom: 14px; }
+.day-group { margin-bottom: 14px; border-radius: 20px; background: var(--card); overflow: hidden; }
 .day-head {
-  position: sticky; top: 0; z-index: 1; background: var(--bg);
-  padding: 8px 2px; border-bottom: 1px solid var(--line);
+  background: var(--card);
+  padding: 16px 14px 12px; border-bottom: 1px solid var(--line);
 }
-.day-title { display: flex; justify-content: space-between; align-items: baseline; }
+.day-title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
 .day-total { font-size: 18px; font-weight: 800; color: var(--accent); }
 .day-currencies { font-size: 12px; color: var(--muted); text-align: right; margin-top: 2px; }
-.day-cats { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.day-cat { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--card); }
+.day-cats { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+.day-cat { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 5px 8px; border-radius: 9px; background: var(--bg); }
 .expense-item {
   display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-  padding: 10px 4px; border-bottom: 1px solid var(--line);
+  padding: 14px 12px; min-height: 72px; background: var(--card);
 }
 .expense-item:active { transform: none; }
-.expense-time { font-size: 12px; color: var(--muted); width: 3.6em; flex: none; }
-.expense-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.expense-time { font-size: 12px; color: var(--muted); width: 5.8em; flex: none; }
+.expense-main { flex: 1; min-width: 94px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .expense-memo { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.expense-amounts { display: grid; text-align: right; gap: 1px; }
+.expense-amounts { display: grid; text-align: right; gap: 4px; min-width: 0; word-break: keep-all; }
 .expense-amounts span { font-size: 12px; color: var(--muted); }
 .cat-chip { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
 .cat-chip.pending {
@@ -64,33 +61,63 @@ body.expenses-open, body.sheet-open { overflow: hidden; }
 
 /* 항목 입력 시트 */
 .sheet-backdrop {
-  position: fixed; inset: 0; z-index: 20; background: #0619418c;
+  position: fixed; inset: 0; z-index: 20; background: #060f25a8;
   display: flex; align-items: flex-end; justify-content: center;
 }
 .sheet {
-  width: 100%; max-width: 480px; background: var(--bg); border-radius: 22px 22px 0 0;
+  width: 100%; max-width: 480px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border-radius: 22px 22px 0 0;
   padding: 18px max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 14px) max(16px, env(safe-area-inset-left));
-  display: grid; gap: 10px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
 }
-.sheet h2 { font-size: 18px; }
-.sheet-amount { display: flex; align-items: center; gap: 10px; }
-.sheet-amount strong { font-size: 22px; }
-.sheet-amount span { color: var(--muted); }
-.sheet-time { font-size: 13px; color: var(--muted); }
+.sheet h2 { font-size: 20px; }
+.sheet-amount { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sheet-amount strong { font-size: 24px; letter-spacing: -.04em; }
+.sheet-amount span { margin-left: auto; color: var(--accent); font-weight: 700; }
+.sheet-time { margin-top: -6px; margin-bottom: 4px; font-size: 13px; color: var(--muted); }
 .sheet-memo {
-  font-size: 16px; padding: 12px 14px; border-radius: 12px; color: var(--text);
+  min-width: 0; font-size: 16px; padding: 12px 14px; border-radius: 12px; color: var(--text);
   border: 1px solid var(--line); background: var(--card);
 }
 .sheet-memo::placeholder { color: var(--muted); opacity: 1; }
 .sheet-hint { font-size: 12px; color: var(--muted); }
 .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .cat-btn {
-  display: grid; place-items: center; gap: 2px; min-height: 64px;
+  display: grid; place-items: center; align-content: center; gap: 5px; min-height: 76px;
   border-radius: 14px; background: var(--card); font-weight: 600; font-size: 14px;
 }
-.cat-btn .cat-icon { font-size: 22px; }
-.cat-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.cat-btn .cat-icon { width: 28px; height: 28px; }
+.cat-btn[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); background: var(--tint); }
 .sheet-actions { display: flex; gap: 8px; }
 .sheet-actions button { flex: 1; height: 48px; border-radius: 14px; font-weight: 700; }
 .sheet-later { background: var(--tint); color: var(--accent); }
 .sheet-delete { background: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error); }
+
+.expenses, .sheet { overflow-wrap: anywhere; }
+.expenses-list .empty { margin-top: 12vh; line-height: 1.8; font-size: 14px; word-break: keep-all; }
+.expense-items li + li { border-top: 1px solid var(--line); }
+.day-cat .cat-icon { width: 16px; height: 16px; }
+.cat-chip { font-size: 14px; }
+.cat-icon { flex: none; color: var(--accent); }
+.cat-food, .cat-gift { color: light-dark(#c53a43, #ff949e); }
+.cat-stay, .cat-tour { color: light-dark(#7345c0, #c6adff); }
+.cat-snack, .cat-souvenir { color: light-dark(#ad5700, #ffc16d); }
+.cat-drink { color: light-dark(#00755c, #75e3bc); }
+.cat-etc { color: var(--muted); }
+.sheet-hint { margin-top: 4px; font-size: 13px; }
+.sheet-actions { margin-top: 4px; }
+.sheet-actions .sheet-delete { flex: 0 0 28%; background: transparent; }
+@media (max-height: 730px) {
+  .cat-btn { min-height: 62px; }
+  .sheet { gap: 8px; }
+  .currency-card.to { padding-block: 7px; }
+  .quick-row { min-height: 44px; padding-block: 3px; }
+  .credit { font-size: 10px; }
+}
+/* 겹쳐 놓은 방향 버튼 밑에 국기가 가리지 않도록 여백 확보 */
+.currency-card.to { padding-top: 17px; }
+@media (max-height: 690px) {
+  #app { gap: 4px; }
+  .keypad { grid-template-rows: repeat(5, minmax(44px, 1fr)); gap: 5px; }
+  .rate-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 8px; margin-top: 5px; }
+  .rate-line p { margin: 0; font-size: 12px; }
+}

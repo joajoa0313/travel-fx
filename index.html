@@ -27,7 +27,7 @@
     <header class="topbar">
       <h1 class="app-title"><img src="icons/icon.svg" width="32" height="32" alt="">여행 환율</h1>
       <span class="topbar-actions">
-      <button type="button" id="expenses-btn" class="icon-btn" aria-label="지출 내역"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/></svg><span id="expenses-badge" class="badge" hidden></span></button>
+      <button type="button" id="expenses-btn" class="icon-btn" aria-label="지출 내역"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2zM8 8h8M8 12h5"/></svg><span id="expenses-badge" class="badge" hidden></span></button>
       <button type="button" id="refresh-btn" class="icon-btn" aria-label="환율 새로고침"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M21 10a9 9 0 0 0-17-2m-1 6a9 9 0 0 0 17 2"/></svg></button>
       </span>
     </header>
@@ -56,11 +56,13 @@
         <span class="card-amount-wrap">
           <span aria-live="polite" id="to-amount" class="card-amount">0</span>
         </span>
-        <button type="button" id="spend-btn" class="spend-btn" disabled>지출</button>
+        <button type="button" id="spend-btn" class="spend-btn" disabled><span aria-hidden="true">＋</span> 지출 기록</button>
       </div>
 
-      <p id="rate-info" class="rate-info"></p>
-      <p role="status" id="updated-at" class="updated-at"></p>
+      <div class="rate-line">
+        <p id="rate-info" class="rate-info"></p>
+        <p role="status" id="updated-at" class="updated-at"></p>
+      </div>
     </section>
 
     <section class="quick" aria-label="빠른 환산표">
@@ -127,7 +129,7 @@
       <div id="expense-sheet-amount" class="sheet-amount"></div>
       <p id="expense-sheet-time" class="sheet-time"></p>
       <input id="expense-memo" class="sheet-memo" type="text" maxlength="40" autocomplete="off"
-             placeholder="사용 내역 (예: 라멘, 택시) — 비워도 돼요" aria-label="사용 내역">
+             placeholder="메모 (선택) · 예: 역 앞 라멘집" aria-label="지출 메모 (선택)">
       <p class="sheet-hint">항목을 누르면 바로 저장돼요</p>
       <div id="expense-cats" class="cat-grid"></div>
       <div class="sheet-actions">
