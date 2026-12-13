@@ -1,0 +1,10 @@
+/* 앱 설치 버튼·안내 기본 스타일 (Claude 작성, 디자인은 GPT가 다듬어도 됨)
+   안내 시트는 지출 시트와 같은 .sheet-backdrop / .sheet 모양을 쓴다. */
+.install-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 32px; padding: 0 10px; margin-right: 4px; border-radius: 999px;
+  background: var(--tint); color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.install-steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; line-height: 1.5; }
+.install-steps b { color: var(--accent); }
+.install-icon { display: inline-block; padding: 0 4px; border-radius: 6px; background: var(--card); }
