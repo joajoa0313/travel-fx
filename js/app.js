@@ -162,6 +162,8 @@
     $("from-result").textContent = hasOp && isFinite(v) ? "= " + fmt(v, fromCur().code) : "";
     const out = convert(v);
     $("to-amount").textContent = fmt(out, toCur().code);
+    const spend = $("spend-btn");
+    if (spend) spend.disabled = !(v > 0 && out != null && isFinite(out));
   }
   function renderQuickTable() {
     const k = krwPer(country().code);
@@ -287,7 +289,7 @@
     const t = document.elementFromPoint(e.clientX, e.clientY);
     if (t && t.dataset && t.dataset.jump) jumpTo(t.dataset.jump);
   };
-  idx.addEventListener("pointerdown", (e) => { idx.setPointerCapture(e.pointerId); jumpAtPoint(e); e.preventDefault(); });
+  idx.addEventListener("pointerdown", (e) => { try { idx.setPointerCapture(e.pointerId); } catch {} jumpAtPoint(e); e.preventDefault(); });
   idx.addEventListener("pointermove", (e) => { if (e.buttons) jumpAtPoint(e); });
 
   $("swap-btn").addEventListener("click", () => {
@@ -308,13 +310,28 @@
   });
   $("refresh-btn").addEventListener("click", () => loadRates(true));
   document.addEventListener("keydown", (e) => {
-    if (!$("picker").hidden || e.target.tagName === "INPUT") return;
+    if (!$("picker").hidden || document.body.matches(".expenses-open, .sheet-open") || e.target.tagName === "INPUT") return;
     const map = { Enter: "=", Backspace: "back", Escape: "C", Delete: "C" };
     const k = map[e.key] || e.key;
     if (/^[\d.+\-*/=]$/.test(k) || ["back", "C"].includes(k)) press(k);
   });
   window.addEventListener("online", () => loadRates(true));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) loadRates(false); });
+
+  // 지출 기록(expenses.js)이 쓰는 창구: 지금 화면의 계산 결과를 외화·원화로 돌려준다
+  window.FX = {
+    snapshot() {
+      const c = country();
+      const k = krwPer(c.code);
+      const v = evaluate(state.expr);
+      if (k == null || !(v > 0) || !isFinite(v)) return null;
+      const foreign = state.reverse ? v / k : v;
+      const krw = state.reverse ? v : v * k;
+      return { iso: c.iso, name: c.name, code: c.code, unit: c.unit, foreign, krw, krwPer: k };
+    },
+    clear() { state.expr = ""; renderAmounts(); },
+    fmt,
+  };
 
   renderAll();
   setStatus(rates ? "ok" : "loading");

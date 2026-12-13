@@ -16,6 +16,7 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/expenses.css">
 </head>
 <body>
   <!--
@@ -25,7 +26,10 @@
   <main id="app">
     <header class="topbar">
       <h1 class="app-title"><img src="icons/icon.svg" width="32" height="32" alt="">여행 환율</h1>
+      <span class="topbar-actions">
+      <button type="button" id="expenses-btn" class="icon-btn" aria-label="지출 내역"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/></svg><span id="expenses-badge" class="badge" hidden></span></button>
       <button type="button" id="refresh-btn" class="icon-btn" aria-label="환율 새로고침"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4v6h-6M3 20v-6h6M21 10a9 9 0 0 0-17-2m-1 6a9 9 0 0 0 17 2"/></svg></button>
+      </span>
     </header>
 
     <section class="converter">
@@ -52,6 +56,7 @@
         <span class="card-amount-wrap">
           <span aria-live="polite" id="to-amount" class="card-amount">0</span>
         </span>
+        <button type="button" id="spend-btn" class="spend-btn" disabled>지출</button>
       </div>
 
       <p id="rate-info" class="rate-info"></p>
@@ -104,9 +109,39 @@
     </div>
   </div>
 
+  <!-- 지출 내역 화면 -->
+  <div id="expenses" class="expenses" hidden role="dialog" aria-modal="true" aria-label="지출 내역">
+    <div class="expenses-head">
+      <h2>지출 내역</h2>
+      <button type="button" id="expenses-close" class="picker-close">닫기</button>
+    </div>
+    <div id="expenses-summary" class="expenses-summary"></div>
+    <button type="button" id="expenses-filter" class="expenses-filter" aria-pressed="false" hidden></button>
+    <ul id="expenses-list" class="expenses-list"></ul>
+  </div>
+
+  <!-- 지출 항목 입력 (저장 직후 또는 내역에서 눌렀을 때) -->
+  <div id="expense-sheet" class="sheet-backdrop" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="expense-sheet-title">
+      <h2 id="expense-sheet-title">지출을 저장했어요</h2>
+      <div id="expense-sheet-amount" class="sheet-amount"></div>
+      <p id="expense-sheet-time" class="sheet-time"></p>
+      <input id="expense-memo" class="sheet-memo" type="text" maxlength="40" autocomplete="off"
+             placeholder="사용 내역 (예: 라멘, 택시) — 비워도 돼요" aria-label="사용 내역">
+      <p class="sheet-hint">항목을 누르면 바로 저장돼요</p>
+      <div id="expense-cats" class="cat-grid"></div>
+      <div class="sheet-actions">
+        <button type="button" id="expense-delete" class="sheet-delete">삭제</button>
+        <button type="button" id="expense-later" class="sheet-later">나중에 입력</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/data.js"></script>
   <script src="js/hangul.js"></script>
   <script src="js/flags.js"></script>
+  <script src="js/category-icons.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/expenses.js"></script>
 </body>
 </html>
